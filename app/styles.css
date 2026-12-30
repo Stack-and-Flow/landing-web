@@ -1,0 +1,7 @@
+/* Layout only. Colors, type and component appearance belong to the design system. */
+body {
+  margin: 0;
+  background: var(--color-bg-canvas);
+  color: var(--color-fg-default);
+  font-family: var(--font-sans);
+}

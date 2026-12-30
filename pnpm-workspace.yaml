@@ -1,0 +1,8 @@
+packages:
+  - .
+overrides:
+  "@stack-and-flow/tokens": file:vendor/sf-tokens-0.16.1-c7f2dab.tgz
+  "@stack-and-flow/system": file:vendor/sf-system-0.33.2-c7f2dab.tgz
+onlyBuiltDependencies: []
+ignoredBuiltDependencies:
+  - sharp

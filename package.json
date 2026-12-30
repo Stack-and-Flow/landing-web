@@ -1,0 +1,37 @@
+{
+  "name": "landing-web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "packageManager": "pnpm@10.34.6",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "next dev --port 4820",
+    "build": "next build",
+    "typecheck": "next typegen && tsc --noEmit",
+    "ds:system": "sf-system-md --write --file design/system.md --surface web",
+    "ds:check": "sf-system-md --check --file design/system.md --surface web && node scripts/check-ds.mjs",
+    "check": "pnpm ds:check && pnpm typecheck && pnpm build"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "6.0.2",
+    "@fontsource/space-grotesk": "6.0.2",
+    "@stack-and-flow/tokens": "file:vendor/sf-tokens-0.16.1-c7f2dab.tgz",
+    "@stack-and-flow/ui": "file:vendor/sf-ui-0.31.2-c7f2dab.tgz",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@stack-and-flow/mcp": "file:vendor/sf-mcp-0.6.9-c7f2dab.tgz",
+    "@stack-and-flow/system": "file:vendor/sf-system-0.33.2-c7f2dab.tgz",
+    "@types/node": "^24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "^5.9.3"
+  }
+}

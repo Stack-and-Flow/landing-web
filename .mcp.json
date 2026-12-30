@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "stack-and-flow": {
+      "command": "node",
+      "args": ["node_modules/@stack-and-flow/mcp/dist/index.js"]
+    }
+  }
+}
