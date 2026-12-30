@@ -1,5 +1,7 @@
 # MCP findings
 
+Rows are never deleted: when a gap is fixed, say in which design-system version.
+
 What building this site teaches us about the design system MCP. One entry per gap: what we asked, what came back, what was missing.
 
 | # | Asked | Came back | Missing |

@@ -2,6 +2,7 @@
 
 The Stack and Flow community site: a static Next.js export in Spanish (`/`) and English (`/en/`).
 It is also the first real consumer of the design system, so it must prove that the MCP is enough to build with.
+How people collaborate is in [CONTRIBUTING.md](CONTRIBUTING.md). Agents follow the same rules.
 
 ## Rules
 
@@ -9,11 +10,25 @@ It is also the first real consumer of the design system, so it must prove that t
   `get_component` for the props, `get_tokens` for values and `get_design_system_md` for composition rules.
   Do not read the design system source or guess props.
 - **Only published pieces.** No local colors, inline styles, native controls or `.sf-*` overrides. App CSS is layout only.
-- **A gap is feedback, not a workaround.** If the MCP does not answer, or its answer is wrong, write it down in
-  `docs/mcp-findings.md` with the question asked and what was missing. Open an issue only with the owner's approval.
-- **Both languages.** All copy lives in `content/`, with Spanish and English in the same change.
+- **New sections are designed first.** Proposals go in `design/<slug>/`, the owner picks one, and only then it is built.
+- **A gap is written down, then solved.** Record it in `docs/mcp-findings.md`. A temporary solution is allowed only next
+  to a comment that links its design-system issue: `ds-gap: Stack-and-Flow/design-system#123 why`. It is removed when the
+  issue is released. Agents prepare the issue text; the owner approves it before it is opened.
+- **Both languages, same change.** Copy lives in `content/`. Spanish is written first and then adapted to English.
 - **Quiet at rest, wild in motion.** Straight edges, the logo's diagonal, one main action per view, reduced motion respected.
-- Code and docs in English. Conventional commits. Nothing is published or deployed without the owner's approval.
+- **Language.** Code, comments and docs in English. Issues and pull requests in Spanish or English.
+- **Commits.** Conventional Commits. Nothing is merged, published or deployed without the owner's approval.
+
+## Skills
+
+They live in `.agents/skills/`. Read the one that matches before you start.
+
+| When | Skill |
+| --- | --- |
+| Design or build a section, page or interface change | [`build-section`](.agents/skills/build-section/SKILL.md) |
+| Write or change any visible text | [`write-copy`](.agents/skills/write-copy/SKILL.md) |
+| Finish a change, before the pull request | [`review-change`](.agents/skills/review-change/SKILL.md) |
+| Help someone make their first contribution | [`first-contribution`](.agents/skills/first-contribution/SKILL.md) |
 
 ## Commands
 
@@ -24,21 +39,3 @@ It is also the first real consumer of the design system, so it must prove that t
 `vendor/` holds the packages built from a design-system commit, named `sf-<package>-<version>-<commit>.tgz`.
 To update them, replace the four files, the references in `package.json` and `pnpm-workspace.yaml`,
 then run `pnpm install` and `pnpm ds:system`.
-
-<!-- BEGIN:nextjs-agent-rules -->
-
-## This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
-
-<!-- BEGIN:nextjs-agent-upgrade -->
-
-## Next.js upgrade reminders
-
-Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
-
-<!-- END:nextjs-agent-upgrade -->

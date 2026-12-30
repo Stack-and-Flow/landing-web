@@ -1,25 +1,25 @@
 # landing-web
 
-La web de la comunidad [Stack and Flow](https://github.com/Stack-and-Flow), hecha con su propio [design system](https://github.com/Stack-and-Flow/design-system/tree/next).
+[Español](README.es.md)
 
-Está en construcción. Además de ser la web, comprueba que el MCP del design system basta para construir con él: lo que falla se apunta en [`docs/mcp-findings.md`](docs/mcp-findings.md).
+The site of the [Stack and Flow](https://github.com/Stack-and-Flow) community, made with its own [design system](https://github.com/Stack-and-Flow/design-system/tree/next).
 
-## Empezar
+It is under construction. It also proves that the design system MCP is enough to build with: what fails goes to [`docs/mcp-findings.md`](docs/mcp-findings.md).
 
-Con Node 24 y pnpm 10:
+## Start
+
+With Node 24 and pnpm 10:
 
 ```sh
 pnpm install
 pnpm dev     # http://localhost:4820
-pnpm check   # uso del design system, tipos y build
+pnpm check   # design system use, types and build
 ```
 
-El MCP ya está configurado en `.mcp.json` y `.pi/mcp.json`: abre el proyecto con tu agente y aparece como `stack-and-flow`.
+The MCP is configured in `.mcp.json` and `.pi/mcp.json`, and the skills are in `.agents/skills/`: open the folder with your agent and both are there.
 
-## English
+Want to help? Read [CONTRIBUTING.md](CONTRIBUTING.md).
 
-The Stack and Flow community site, made with its own design system. It is under construction, and it also checks that the design system MCP is enough to build with. Run `pnpm install`, then `pnpm dev`.
-
-## Licencia
+## License
 
 MIT

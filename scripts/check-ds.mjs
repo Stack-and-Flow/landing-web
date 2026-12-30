@@ -8,13 +8,19 @@ import { connect } from './ds-mcp.mjs';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const files = globSync('{app,components,content}/**/*.{ts,tsx,css}', { cwd: root });
 const color = /#[\da-f]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab)\(/i;
+const gap = /ds-gap: Stack-and-Flow\/design-system#\d+ \S/;
 const native = new Set(['button', 'input', 'select', 'textarea', 'dialog', 'table']);
 
 const problems = [];
 const used = new Map();
 for (const file of files) {
   const text = readFileSync(`${root}/${file}`, 'utf8');
-  const report = (index, message) => problems.push(`${file}:${text.slice(0, index).split('\n').length} ${message}`);
+  const lines = text.split('\n');
+  const report = (index, message) => {
+    const line = text.slice(0, index).split('\n').length;
+    // A temporary solution needs its design-system issue on the line above.
+    if (!gap.test(lines[line - 2] ?? '')) problems.push(`${file}:${line} ${message}`);
+  };
   if (file.endsWith('.css')) {
     const match = color.exec(text);
     if (match) report(match.index, `local color ${match[0]}: use a token from get_tokens`);
